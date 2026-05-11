@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethos SOP | UpShift Collective</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--navy:#0F1C38;
+--navy-light:#1A2744;
+--sage:#7A8B6F;
+--sage-light:#A3B396;
+--accent:#5B2C8D;
+--accent-light:#7B4CAD;
+--warm:#F5F3EE;
+--warm-dark:#EDE9E0;
+--text:#1A1A2E;
+--muted:#6B7280;
+--white:#FFFFFF;
+--terracotta:#C4704E;
+--success:#2D8A56;
+--warning:#D4A72C;
+--font-display:'Fraunces',Georgia,serif;
+--font-body:'DM Sans',system-ui,sans-serif;
+--sidebar-w:280px;
+--topbar-h:56px;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--warm);min-height:100vh;overflow-x:hidden}
+
+/* ========== SIDEBAR ========== */
+.sidebar{
+position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);
+background:var(--navy);color:var(--white);
+display:flex;flex-direction:column;z-index:100;
+transform:translateX(0);transition:transform .3s ease;
+}
+.sidebar.collapsed{transform:translateX(calc(-1 * var(--sidebar-w)))}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar-logo{font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:3px;color:var(--white)}
+.sidebar-tagline{font-size:11px;color:var(--sage);margin-top:2px;font-style:italic}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 0}
+.sidebar-nav::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+
+.nav-section{padding:8px 20px 4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--sage);margin-top:8px}
+.nav-item{
+display:flex;align-items:center;gap:10px;padding:9px 20px;
+cursor:pointer;transition:all .2s;font-size:13px;color:rgba(255,255,255,.7);
+border-left:3px solid transparent;
+}
+.nav-item:hover{background:rgba(255,255,255,.05);color:var(--white)}
+.nav-item.active{background:rgba(91,44,141,.25);color:var(--white);border-left-color:var(--accent-light)}
+.nav-step{
+display:inline-flex;align-items:center;justify-content:center;
+width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:700;flex-shrink:0;
+background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);
+}
+.nav-item.active .nav-step{background:var(--accent);color:var(--white)}
+
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);font-size:10px;color:var(--muted)}
+
+/* ========== TOPBAR ========== */
+.topbar{
+position:fixed;top:0;right:0;left:var(--sidebar-w);height:var(--topbar-h);
+background:rgba(245,243,238,.92);backdrop-filter:blur(12px);
+display:flex;align-items:center;justify-content:space-between;padding:0 32px;
+border-bottom:1px solid rgba(0,0,0,.06);z-index:90;transition:left .3s ease;
+}
+.topbar.full{left:0}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger svg{width:24px;height:24px;color:var(--navy)}
+.topbar-title{font-family:var(--font-display);font-size:16px;font-weight:500;color:var(--navy)}
+.topbar-actions{display:flex;gap:8px}
+.topbar-btn{
+padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;
+border:1px solid rgba(0,0,0,.1);background:var(--white);color:var(--text);transition:all .2s;
+}
+.topbar-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.topbar-btn.primary{background:var(--accent);color:var(--white);border-color:var(--accent)}
+.topbar-btn.primary:hover{background:var(--accent-light)}
+
+/* ========== MAIN ========== */
+.main{margin-left:var(--sidebar-w);padding-top:var(--topbar-h);transition:margin-left .3s ease}
+.main.full{margin-left:0}
+
+.section{display:none;animation:fadeUp .4s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.section-inner{max-width:960px;margin:0 auto;padding:40px 32px 80px}
+
+/* ========== HERO SECTION ========== */
+.hero-banner{
+background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 60%,var(--accent) 100%);
+padding:64px 32px;color:var(--white);position:relative;overflow:hidden;
+}
+.hero-banner::before{
+content:'';position:absolute;top:-50%;right:-20%;width:500px;height:500px;
+background:radial-gradient(circle,rgba(91,44,141,.2) 0%,transparent 70%);
+}
+.hero-inner{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.hero-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--sage-light);margin-bottom:8px}
+.hero-title{font-family:var(--font-display);font-size:48px;font-weight:700;line-height:1.1;margin-bottom:12px}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.7);max-width:560px;line-height:1.6}
+.hero-divider{width:60px;height:3px;background:var(--sage);margin:20px 0}
+.hero-meta{font-size:12px;color:var(--muted);margin-top:16px}
+
+/* ========== CARDS ========== */
+.card-grid{display:grid;gap:20px;margin:24px 0}
+.card-grid.cols-2{grid-template-columns:1fr 1fr}
+.card-grid.cols-3{grid-template-columns:1fr 1fr 1fr}
+
+.card{
+background:var(--white);border-radius:12px;padding:24px;
+border:1px solid rgba(0,0,0,.06);transition:all .25s;position:relative;overflow:hidden;
+}
+.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+.card-accent{border-left:4px solid var(--accent)}
+.card-navy{background:var(--navy);color:var(--white);border:none}
+.card-navy .card-label{color:var(--sage-light)}
+.card-sage{border-left:4px solid var(--sage)}
+
+.card-icon{
+width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-size:18px;margin-bottom:12px;
+}
+.card-icon.purple{background:rgba(91,44,141,.1);color:var(--accent)}
+.card-icon.sage{background:rgba(122,139,111,.1);color:var(--sage)}
+.card-icon.navy{background:rgba(15,28,56,.08);color:var(--navy)}
+
+.card-title{font-family:var(--font-display);font-size:18px;font-weight:600;margin-bottom:6px;color:var(--navy)}
+.card-navy .card-title{color:var(--white)}
+.card-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.card-text{font-size:13px;line-height:1.6;color:var(--muted)}
+.card-navy .card-text{color:rgba(255,255,255,.65)}
+
+/* ========== STEP SECTIONS ========== */
+.step-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.step-badge{
+width:48px;height:48px;border-radius:50%;background:var(--accent);
+display:flex;align-items:center;justify-content:center;
+font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--white);flex-shrink:0;
+}
+.step-title{font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--navy)}
+.step-subtitle{font-size:14px;color:var(--muted);margin-top:2px}
+
+.meta-row{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.meta-tag{
+padding:6px 12px;border-radius:6px;font-size:11px;font-weight:600;
+background:rgba(91,44,141,.08);color:var(--accent);
+}
+.meta-tag.sage{background:rgba(122,139,111,.1);color:var(--sage)}
+
+/* ========== COLLAPSIBLES ========== */
+.collapse-group{margin:20px 0}
+.collapse-trigger{
+display:flex;align-items:center;justify-content:space-between;
+padding:14px 18px;background:var(--white);border:1px solid rgba(0,0,0,.06);
+border-radius:10px;cursor:pointer;transition:all .2s;margin-bottom:4px;
+}
+.collapse-trigger:hover{background:var(--warm-dark)}
+.collapse-trigger.open{border-radius:10px 10px 0 0;background:var(--navy);color:var(--white)}
+.collapse-trigger.open .collapse-arrow{transform:rotate(180deg);color:var(--white)}
+.collapse-title{font-family:var(--font-display);font-size:15px;font-weight:600}
+.collapse-arrow{transition:transform .25s;color:var(--muted);font-size:14px}
+.collapse-body{
+display:none;padding:18px;background:var(--white);
+border:1px solid rgba(0,0,0,.06);border-top:none;border-radius:0 0 10px 10px;
+font-size:13px;line-height:1.7;color:var(--text);
+}
+.collapse-body.open{display:block;animation:fadeUp .3s ease}
+.collapse-body ul{padding-left:20px;margin:8px 0}
+.collapse-body li{margin-bottom:6px}
+.collapse-body strong{color:var(--navy)}
+
+/* ========== CHECKLIST ========== */
+.checklist{list-style:none;padding:0;margin:16px 0}
+.checklist li{
+display:flex;align-items:flex-start;gap:10px;padding:10px 0;
+border-bottom:1px solid rgba(0,0,0,.04);font-size:13px;line-height:1.5;
+}
+.check-box{
+width:20px;height:20px;border-radius:5px;border:2px solid rgba(0,0,0,.15);
+flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+transition:all .2s;margin-top:1px;
+}
+.check-box.checked{background:var(--success);border-color:var(--success);color:var(--white)}
+.check-box.checked::after{content:'\2713';font-size:12px;font-weight:700}
+
+/* ========== TABLES ========== */
+.sop-table{width:100%;border-collapse:separate;border-spacing:0;margin:20px 0;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.sop-table th{background:var(--navy);color:var(--white);padding:12px 16px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;text-align:left;font-weight:600}
+.sop-table td{padding:12px 16px;font-size:13px;border-bottom:1px solid rgba(0,0,0,.04)}
+.sop-table tr:last-child td{border-bottom:none}
+.sop-table tr:nth-child(even) td{background:rgba(245,243,238,.5)}
+.sop-table code{background:rgba(91,44,141,.08);padding:2px 6px;border-radius:4px;font-size:11px;color:var(--accent)}
+
+/* ========== STATUS BADGES ========== */
+.status{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.status.complete{background:rgba(45,138,86,.1);color:var(--success)}
+.status.progress{background:rgba(212,167,44,.1);color:var(--warning)}
+
+/* ========== PROGRESS TRACKER ========== */
+.progress-bar{height:6px;background:rgba(0,0,0,.06);border-radius:3px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--sage),var(--accent));transition:width .6s ease}
+
+/* ========== SEARCH ========== */
+.search-box{
+width:100%;padding:12px 16px 12px 40px;border:1px solid rgba(0,0,0,.1);border-radius:10px;
+font-size:14px;font-family:var(--font-body);background:var(--white);
+transition:all .2s;outline:none;
+}
+.search-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,44,141,.1)}
+.search-wrap{position:relative;margin-bottom:24px}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:900px){
+.sidebar{transform:translateX(calc(-1 * var(--sidebar-w)))}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0}
+.topbar{left:0}
+.hamburger{display:block}
+.card-grid.cols-2,.card-grid.cols-3{grid-template-columns:1fr}
+.section-inner{padding:24px 16px 60px}
+.hero-banner{padding:40px 16px}
+.hero-title{font-size:32px}
+}
+@media(max-width:600px){
+.meta-row{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">ETHOS</div>
+    <div class="sidebar-tagline">by UpShift Collective</div>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+  <div class="sidebar-footer">v2.1 | April 2026 | Internal</div>
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar">
+  <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+  </button>
+  <div class="topbar-title" id="topbarTitle">Ethos SOP</div>
+  <div class="topbar-actions">
+    <button class="topbar-btn" onclick="expandAll()">Expand All</button>
+    <button class="topbar-btn" onclick="collapseAll()">Collapse All</button>
+    <button class="topbar-btn primary" onclick="resetChecks()">Reset Checklists</button>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="main"></main>
+
+<script>
+// =====================================================
+// DATA MODEL - edit this to keep the SOP current
+// =====================================================
+const SOP = {
+  sections: [
+    {
+      id: "overview",
+      nav: "System Overview",
+      navSection: "THE SYSTEM",
+      step: "★",
+      title: "The Ethos System",
+      subtitle: "One interview. Six deployed assets. Seven days.",
+      isHero: true,
+      content: `
+        <div class="card-grid cols-2">
+          <div class="card card-accent">
+            <div class="card-icon purple">\u{1F50D}</div>
+            <div class="card-title">Story Scout</div>
+            <div class="card-text">The discovery interview framework. Captures the raw narrative material that no resume template can hold.</div>
+          </div>
+          <div class="card card-accent">
+            <div class="card-icon purple">⚡</div>
+            <div class="card-title">Deployment Deck</div>
+            <div class="card-text">The asset build system. Turns one source of truth into six production-ready career deliverables.</div>
+          </div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:32px 0 16px;color:var(--navy)">The Six Deliverables</h3>
+        <div class="card-grid cols-3">
+          <div class="card"><div class="card-label">01</div><div class="card-title">The Story</div><div class="card-text">Candidate Intelligence Report. Master source document driving all downstream work.</div></div>
+          <div class="card"><div class="card-label">02</div><div class="card-title">The Record</div><div class="card-text">Achievement-first, ATS-optimized CV grounded in real numbers from the CIR.</div></div>
+          <div class="card"><div class="card-label">03</div><div class="card-title">The Signal</div><div class="card-text">Full LinkedIn profile rebuild: headline, About, Experience, Skills, Featured strategy.</div></div>
+          <div class="card"><div class="card-label">04</div><div class="card-title">The Voice</div><div class="card-text">Claude-powered chatbot trained on the CIR. Embedded in the personal brand site.</div></div>
+          <div class="card"><div class="card-label">05</div><div class="card-title">The Stage</div><div class="card-text">Live URL built in Lovable.dev. Contains the digital twin. The primary deliverable.</div></div>
+          <div class="card"><div class="card-label">06</div><div class="card-title">The Chorus</div><div class="card-text">Reference briefs, outreach emails, talking points, and a Do Not Volunteer list.</div></div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:32px 0 16px;color:var(--navy)">Two Delivery Paths</h3>
+        <div class="card-grid cols-2">
+          <div class="card card-navy">
+            <div class="card-title">White-Glove</div>
+            <div class="card-text">Scott Walker or an UpShift rep conducts the live discovery interview. The team handles the full build. Price: $500 to $1,500.</div>
+          </div>
+          <div class="card card-navy">
+            <div class="card-title">Self-Serve</div>
+            <div class="card-text">The AI Interview Agent guides the candidate through discovery at their own pace. All six deliverables built from responses. Target: $199 to $349.</div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: "onboarding",
+      nav: "Candidate Onboarding",
+      navSection: "PIPELINE",
+      step: "0",
+      title: "Candidate Onboarding",
+      subtitle: "Pre-work email sent, booking confirmed, folder created.",
+      meta: [{l:"Trigger",v:"Candidate confirmed"},{l:"Owner",v:"Scott or UpShift rep"},{l:"Output",v:"Pre-work email sent"}],
+      content: `
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Pre-Work Email Content</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            <ul>
+              <li>Request for current <strong>CV</strong> (PDF or Word) and <strong>LinkedIn profile URL</strong></li>
+              <li>Booking link: <code>https://app.usemotion.com/meet/scott.walker/8cvrhpl</code></li>
+              <li>Four-step process overview: Discovery Interview, CIR, LinkedIn Rewrite Draft, Personal Brand Site with AI Digital Twin</li>
+              <li>Timeline expectation: <strong>seven days</strong> from interview to deployed site</li>
+            </ul>
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Google Drive Folder Structure</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            <pre style="background:var(--warm);padding:16px;border-radius:8px;font-size:12px;line-height:1.7;overflow-x:auto">Ethos/
+├── _Templates/
+│   ├── Lovable_Build_Sequence_Master.md
+│   ├── CIR_Template.md
+│   └── Candidate_Checklist.md
+│
+└── [Candidate Name]/
+    ├── 00_Original_CV.pdf
+    ├── 01_Discovery_Interview_Transcript.md
+    ├── 02_Candidate_Intelligence_Report.md
+    ├── 03_CV_Rewrite.docx
+    ├── 04_LinkedIn_Rewrite.md
+    ├── 05_Digital_Twin_System_Prompt.md
+    ├── 06_Reference_Outreach_Package.md
+    └── 07_Lovable_Build_Prompt_[candidate-id].md</pre>
+          </div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Gate Check</h3>
+        <ul class="checklist">
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>CV received and saved to 00_Original_CV.pdf in candidate folder</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Interview booked on calendar</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Candidate folder created in Google Drive with correct structure</li>
+        </ul>
+      `
+    },
+    {
+      id: "discovery",
+      nav: "Discovery Interview",
+      step: "1",
+      title: "Discovery Interview",
+      subtitle: "7-phase structured narrative excavation.",
+      meta: [{l:"Trigger",v:"CV received, interview booked"},{l:"Owner",v:"Scott, Lachlan, or AI Agent"},{l:"Output",v:"01_Discovery_Interview_Transcript.md"},{l:"Skill",v:"digital-twin-interview-agent"}],
+      content: `
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Phase 0: Silent CV Diagnostic</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            Before asking a single question, silently flag: <strong>fabricated language</strong> (JD-paraphrased), <strong>authentic but thin</strong> entries, <strong>missing categories</strong> (per Gap Taxonomy), <strong>quantification gaps</strong>, and <strong>positioning signals</strong>. This diagnostic sequences the interview questions. Do NOT reveal this to the candidate.
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Phase 1: Opening Frame</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            Orientation: <em>"The goal isn't to polish what you've already written. It's to find the real material that most CVs completely miss."</em><br><br>
+            First question: <strong>"If you could do anything, what would it look like? Don't filter it."</strong> This answer reshapes how every prior experience gets framed.
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Phase 2: Origin Story (High School and Before)</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            <strong>Mandatory.</strong> Candidates always resist and always produce gold.<br><br>
+            <ul>
+              <li>Where did you go to school and for how long?</li>
+              <li>What sports did you play? Years, position, awards?</li>
+              <li>What else outside class? Clubs, councils, volunteering, coaching?</li>
+              <li>If leadership: "Walk me through what running a meeting actually looked like."</li>
+              <li>Did you work at all during high school? Even informally?</li>
+            </ul>
+            <br><strong>Key pattern:</strong> High school leadership roles often involved institutional changes candidates don't recognize as professional-grade achievements.
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Phase 3: Education</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            <ul>
+              <li>Where did you apply and get in? <strong>Scholarships?</strong> (Candidates frequently forget these)</li>
+              <li>Why did you choose where you went?</li>
+              <li>What was the class that blew your mind?</li>
+              <li>If dropped out or transferred: "Walk me through that decision." Frame as strategic self-knowledge.</li>
+              <li>What did you do outside classes?</li>
+            </ul>
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Phase 4: CV Diagnostic Interview</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            Four sub-steps per role:<br><br>
+            <strong>1. Read-Back Test:</strong> Read the CV bullet verbatim. Ask: "Tell me what you actually did there, in your own words."<br><br>
+            <strong>2. Depth Drill:</strong> Walk me through a typical day/week. What did you do that nobody else was doing? What was broken that you fixed? Put a number on it. Hardest moment? What did the job teach you?<br><br>
+            <strong>3. AI Probe (mandatory):</strong> "Walk me through any time you used AI to solve a problem, even something small."<br><br>
+            <strong>4. Management Insight:</strong> Best boss? Worst boss? What did each teach you about how you'd lead?
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Phase 5: Flow and Fit Questions</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            <ul>
+              <li>Describe your best day at work.</li>
+              <li>When do you get into flow state?</li>
+              <li>What kills your energy?</li>
+              <li>If building a team from scratch, what culture?</li>
+              <li>Where do you want to be geographically in 2 and 5 years?</li>
+            </ul>
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Phase 6: Portfolio and Evidence Audit</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            "Do you have any examples of work you've done? Doesn't have to be polished." If no: flag as immediate action item. Also ask about access to past work documents and people who witnessed specific achievements (seeds the reference identification).
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)">
+            <span class="collapse-title">Phase 7: Closing</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapse-body">
+            <strong>"What do you want someone to think and feel after 10 minutes with your digital presence?"</strong><br><br>
+            This produces the positioning headline. Capture it verbatim.
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-display);margin:32px 0 12px;color:var(--navy)">Non-Negotiable Conduct Rules</h3>
+        <div class="card card-navy" style="margin:16px 0">
+          <ul style="list-style:none;padding:0">
+            <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">✓ Never accept the first answer to a leadership question</li>
+            <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">✓ Read back every suspicious bullet</li>
+            <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">✓ Give explicit permission to go back in time</li>
+            <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">✓ Ask for numbers every time logic suggests they exist</li>
+            <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">✓ Treat negative experiences as assets</li>
+            <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">✓ The AI probe is mandatory</li>
+            <li style="padding:8px 0">✓ "What do you want?" comes first, not last</li>
+          </ul>
+        </div>
+
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Recording and Transcription</h3>
+        <ul class="checklist" style="list-style:none">
+          <li style="font-size:13px;padding:6px 0"><strong>Zoom:</strong> Cloud recording + Fireflies auto-transcript</li>
+          <li style="font-size:13px;padding:6px 0"><strong>In-person/phone:</strong> Plaud device → Google Drive (folder: 1iy_falBzcVfX3r7S3JLmuZlgv-F9F161)</li>
+          <li style="font-size:13px;padding:6px 0"><strong>Fireflies retrieval:</strong> Search by participant first name with scope: all</li>
+        </ul>
+
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Gate Check</h3>
+        <ul class="checklist">
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Transcript saved to 01_Discovery_Interview_Transcript.md</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>All seven phases covered (check: origin story, AI probe, closing question)</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>At least 3 to 5 signature stories surfaced with specific outcomes</li>
+        </ul>
+      `
+    },
+    {
+      id: "cir",
+      nav: "Candidate Intelligence Report",
+      step: "2",
+      title: "The Candidate Intelligence Report",
+      subtitle: "The single source of truth. Every downstream deliverable draws from this document.",
+      meta: [{l:"Trigger",v:"Interview complete"},{l:"Input",v:"Transcript + Original CV"},{l:"Output",v:"02_CIR.md"},{l:"Skill",v:"digital-twin-interview-agent"}],
+      content: `
+        <div class="card-grid cols-2">
+          <div class="card card-sage"><div class="card-label">Section 1</div><div class="card-title">Positioning Statement</div><div class="card-text">Who they are, what they're optimizing for. First person, their voice.</div></div>
+          <div class="card card-sage"><div class="card-label">Section 2</div><div class="card-title">The Real Story</div><div class="card-text">3-5 paragraph narrative arc from the interview. Source material for the digital twin.</div></div>
+          <div class="card card-sage"><div class="card-label">Section 3</div><div class="card-title">CV Gap Analysis</div><div class="card-text">What the CV says vs. what the interview revealed vs. recommended action.</div></div>
+          <div class="card card-sage"><div class="card-label">Section 4</div><div class="card-title">Signature Stories (3-5)</div><div class="card-text">Situation, action, outcome, and what it reveals about character.</div></div>
+          <div class="card card-sage"><div class="card-label">Section 5</div><div class="card-title">AI/Technical Fluency</div><div class="card-text">Everything they can do with technology. Written as evidence, not claims.</div></div>
+          <div class="card card-sage"><div class="card-label">Section 6</div><div class="card-title">Positioning Red Flags</div><div class="card-text">Anything on the CV that could actively hurt them.</div></div>
+          <div class="card card-sage"><div class="card-label">Section 7</div><div class="card-title">Reference Candidates</div><div class="card-text">People who witnessed specific achievements. Name, relationship, what they speak to.</div></div>
+          <div class="card card-sage"><div class="card-label">Section 8</div><div class="card-title">Immediate Next Steps</div><div class="card-text">Prioritized build order for this specific candidate.</div></div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Gate Check</h3>
+        <ul class="checklist">
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>CIR reviewed and approved before any downstream step begins</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>All eight sections present and substantive</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Positioning statement is specific and directional (not generic)</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>At least 3 signature stories with quantified outcomes</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Saved to 02_Candidate_Intelligence_Report.md</li>
+        </ul>
+      `
+    },
+    {
+      id: "cv",
+      nav: "CV Rewrite",
+      step: "3",
+      title: "CV Rewrite (The Record)",
+      subtitle: "Achievement-first. ATS-optimized. Grounded in real numbers.",
+      meta: [{l:"Trigger",v:"CIR approved"},{l:"Input",v:"CIR + Original CV"},{l:"Output",v:"03_CV_Rewrite.docx"},{l:"Skill",v:"cv-rewrite"}],
+      content: `
+        <div class="card card-accent" style="margin-bottom:20px">
+          <div class="card-title">Bullet Construction Formula</div>
+          <div style="font-family:monospace;font-size:14px;padding:12px;background:var(--warm);border-radius:8px;margin-top:8px">[Strong active verb] + [specific action] + [specific context] + [measurable outcome]</div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">Pre-Rewrite Checklist (Silent)</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body"><ul><li>Lock the positioning target from CIR Section 1</li><li>Inventory all real material: signature stories, gap disclosures, quantification, AI fluency</li><li>Flag every original CV bullet as <strong>KEEP</strong>, <strong>REWRITE</strong>, or <strong>REMOVE</strong></li><li>Identify structural gaps (missing high school, no AI skills, no volunteer section)</li></ul></div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">CV Architecture (Standard)</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body"><ol><li>Header (name, contact, LinkedIn)</li><li>Positioning Statement (2-3 lines)</li><li>Core Experience (chronological, most recent first)</li><li>Education</li><li>Volunteer and Community</li><li>High School Achievements (if within 5 years)</li><li>Skills and Tools (with evidence context)</li></ol><br><strong>Length:</strong> 1 page for 0-5 years, 1-2 pages for 5-10 years.</div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">Language Pass (Post-Draft)</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body"><ul><li><strong>Red Flag Sweep:</strong> Replace every AI-paraphrased phrase (per cv-language-flags.md)</li><li><strong>Authenticity Test:</strong> Can they explain it? Specific detail? Could be anyone else's? Red flag language?</li><li><strong>Verb audit:</strong> Every bullet starts with strong, active, past-tense verb</li><li><strong>Consistency:</strong> Tenses, date format, capitalization, no orphan bullets</li></ul></div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">ATS Optimization Pass</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body"><ul><li>Use industry-standard role titles, not employer-specific</li><li>Mirror keywords from target JDs where experience is real</li><li>Avoid tables, text boxes, columns, graphics in the CV</li><li>Spell out acronyms once, then use the acronym</li></ul></div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Gate Check</h3>
+        <ul class="checklist">
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Every bullet passes the Authenticity Test</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>No red flag phrases remain</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>All CIR quantification incorporated</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Positioning statement targets candidate's stated direction</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Rewrite Summary note prepared for delivery</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Saved to 03_CV_Rewrite.docx</li>
+        </ul>
+      `
+    },
+    {
+      id: "linkedin",
+      nav: "LinkedIn Rewrite",
+      step: "4",
+      title: "LinkedIn Rewrite (The Signal)",
+      subtitle: "Discovery platform, not screening document. First person. Conversational.",
+      meta: [{l:"Trigger",v:"CV approved"},{l:"Input",v:"CIR + CV + Current LinkedIn"},{l:"Output",v:"04_LinkedIn_Rewrite.md"},{l:"Skill",v:"linkedin-rewrite"}],
+      content: `
+        <div class="card-grid cols-2" style="margin-bottom:20px">
+          <div class="card"><div class="card-label">Headline</div><div class="card-title">[Role] | [Differentiator] | [Direction]</div><div class="card-text">220 chars max. Serves both algorithm (searchable keywords) and human (creates curiosity). Under 200 for safe truncation.</div></div>
+          <div class="card"><div class="card-label">About Section</div><div class="card-title">5-Part Framework, 2,600 chars</div><div class="card-text">Hook (never "I am a..."), Origin/Context, Strengths with Evidence, Direction/Intent, specific CTA. Must earn the "see more" click.</div></div>
+          <div class="card"><div class="card-label">Experience</div><div class="card-title">Sourced from Rewritten CV</div><div class="card-text">Authenticity Test applied. AI/tech achievements explicit. Work samples attached where available.</div></div>
+          <div class="card"><div class="card-label">Skills + Featured</div><div class="card-title">Pinned and Strategic</div><div class="card-text">Top 3 pinned (searchable, defensible). Generics removed. Featured section strategy with 48-hour action item.</div></div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Gate Check</h3>
+        <ul class="checklist">
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Headline under 200 chars with 2-3 searchable keywords</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>About does not begin with "I am" or "I am passionate about"</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>CTA is specific and actionable</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>No buzzwords remain</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Saved to 04_LinkedIn_Rewrite.md</li>
+        </ul>
+      `
+    },
+    {
+      id: "twin",
+      nav: "Digital Twin",
+      step: "5",
+      title: "AI Digital Twin (The Voice)",
+      subtitle: "Claude-powered chatbot trained on the candidate's story.",
+      meta: [{l:"Trigger",v:"LinkedIn approved"},{l:"Input",v:"CIR + CV + LinkedIn"},{l:"Output",v:"05_Digital_Twin_System_Prompt.md"}],
+      content: `
+        <div class="card card-navy" style="margin-bottom:20px">
+          <div class="card-title">Key Distinction</div>
+          <div class="card-text">Ethos twin works <strong>outward</strong>: represents the candidate to recruiters at a shareable URL. Competitors like Wobo work <strong>inward</strong>: submit applications on the candidate's behalf. One is a professional presence. The other is an automation tool.</div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">System Prompt Structure</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body"><ul><li><strong>Identity statement:</strong> Who the candidate is, positioning, target direction</li><li><strong>Full narrative:</strong> CIR Section 2 (The Real Story)</li><li><strong>Signature Stories:</strong> CIR Section 4, with permission to tell them</li><li><strong>Skills inventory:</strong> CIR Section 5</li><li><strong>Voice calibration:</strong> Short declarative sentences, warm but direct, candidate's vocabulary</li><li><strong>Guardrails:</strong> What the twin should not discuss (red flags + DNV list)</li><li><strong>Response style:</strong> Answer as the candidate in professional conversation. No third person.</li></ul></div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">Technical Implementation</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body"><ul><li>Powered by <strong>Anthropic API</strong> via VITE_ANTHROPIC_API_KEY</li><li>Model: <strong>Claude</strong> (never GPT, never Gemini)</li><li>Embedded within the personal brand site (Prompt 8 of Lovable sequence), not separate</li></ul></div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Gate Check</h3>
+        <ul class="checklist">
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>System prompt reviewed for accuracy against CIR</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Voice matches candidate's actual speaking patterns</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Guardrails set for sensitive topics</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Saved to 05_Digital_Twin_System_Prompt.md</li>
+        </ul>
+      `
+    },
+    {
+      id: "references",
+      nav: "Reference Outreach Package",
+      step: "6",
+      title: "Reference Outreach Package (The Chorus)",
+      subtitle: "Narrative briefs, outreach emails, talking points, Do Not Volunteer list.",
+      meta: [{l:"Trigger",v:"Twin approved"},{l:"Input",v:"CIR Sections 4 + 7"},{l:"Output",v:"06_Reference_Outreach_Package.md"}],
+      content: `
+        <div class="card-grid cols-2">
+          <div class="card card-accent"><div class="card-title">Narrative Brief</div><div class="card-text">One page per reference. Covers positioning, top 3 strengths, a signature story to reinforce, and the role being pursued.</div></div>
+          <div class="card card-accent"><div class="card-title">Outreach Emails</div><div class="card-text">6 templates by reference type: former manager, peer, professor, volunteer coordinator, client/vendor, family business contact.</div></div>
+          <div class="card card-accent"><div class="card-title">Phone Talking Points</div><div class="card-text">20+ supplemental questions organized by category (work ethic, communication, leadership, technical, character).</div></div>
+          <div class="card card-accent"><div class="card-title">Do Not Volunteer List</div><div class="card-text">6 sensitive categories: departure circumstances, personal circumstances, skill gaps, interpersonal friction, compensation/title, confidential disclosures. Each with "what to say if asked."</div></div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Gate Check</h3>
+        <ul class="checklist">
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Narrative briefs are specific to this candidate</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>DNV list reviewed against CIR red flags</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Saved to 06_Reference_Outreach_Package.md</li>
+        </ul>
+      `
+    },
+    {
+      id: "site",
+      nav: "Personal Brand Site",
+      navSection: "SITE BUILD",
+      step: "7",
+      title: "The 12-Prompt Lovable Build",
+      subtitle: "From compiled build prompt to deployed site.",
+      meta: [{l:"Trigger",v:"All 5 prior steps approved"},{l:"Input",v:"All pipeline docs (02-06)"},{l:"Output",v:"Deployed site + 07_Lovable_Build_Prompt.md"}],
+      content: `
+        <table class="sop-table">
+          <tr><th>Prompt</th><th>Component</th><th>Source Data</th></tr>
+          <tr><td>1</td><td>Navigation</td><td>Candidate name from CIR header</td></tr>
+          <tr><td>2</td><td>Hero</td><td>CIR Section 1 (positioning), headshot URL</td></tr>
+          <tr><td>3</td><td>About</td><td>CIR Section 2 (The Real Story)</td></tr>
+          <tr><td>4</td><td>Experience Timeline</td><td>03_CV_Rewrite (all roles)</td></tr>
+          <tr><td>5</td><td>Skills Matrix</td><td>CIR Section 5 + CV Skills</td></tr>
+          <tr><td>6</td><td>Gap Analyzer</td><td>CIR Section 3</td></tr>
+          <tr><td>7</td><td>Gap Analyzer System Prompt</td><td>CIR Sections 1, 3, 5</td></tr>
+          <tr><td>8</td><td>Chatbot (Digital Twin)</td><td>05_Digital_Twin_System_Prompt.md</td></tr>
+          <tr><td>9</td><td>Contact + Footer</td><td>Candidate email, social links</td></tr>
+          <tr><td>10</td><td>Index Assembly</td><td><code>candidate_id</code> for Supabase props</td></tr>
+          <tr><td>11A/B</td><td>Portfolio Gallery + Supabase Table</td><td><code>candidate_id</code>, design tokens</td></tr>
+          <tr><td>12</td><td>Portfolio Admin</td><td><code>candidate_id</code>, Supabase Auth</td></tr>
+        </table>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">Pre-Build Setup</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body"><ul><li>New Lovable project open at lovable.dev</li><li>All pipeline documents open in a separate window</li><li><code>VITE_ANTHROPIC_API_KEY</code> added to Lovable Settings &gt; Environment Variables</li><li>Supabase project connected</li></ul></div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">Technology Stack</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body"><ul><li><strong>Lovable.dev:</strong> Front-end site builder</li><li><strong>Supabase:</strong> Database backend. <code>candidate_id</code> is the linking variable.</li><li><strong>Anthropic API:</strong> Powers the digital twin chatbot and Gap Analyzer</li><li><strong>Resend:</strong> Email delivery for contact forms</li></ul></div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">Design Templates</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body">
+            <strong>Template 01 (Light):</strong> Shannon Walker's palette. Sage green, terracotta, Fraunces + Inter, warm off-white background. Recommended for PDF downloads.<br><br>
+            <strong>Template 02 (Dark):</strong> Lola Walker's palette. Dark navy (#0F1C38), purple accents (#5B2C8D), bold typography. Canonical dark template for creatives.<br><br>
+            <strong>Roadmap:</strong> 10 pre-built templates covering different professional archetypes + custom brand guidelines upload.
+          </div>
+        </div>
+        <div class="collapse-group">
+          <div class="collapse-trigger" onclick="toggleCollapse(this)"><span class="collapse-title">Portfolio Gallery: 5 Content Types</span><span class="collapse-arrow">▼</span></div>
+          <div class="collapse-body">
+            <table class="sop-table"><tr><th>Type</th><th>Best For</th><th>Key Fields</th></tr>
+            <tr><td><code>link</code></td><td>Websites, apps, GitHub</td><td>url, cta_label</td></tr>
+            <tr><td><code>image</code></td><td>Art, photography, design</td><td>image_url, alt_text, medium</td></tr>
+            <tr><td><code>video</code></td><td>Film, showreels</td><td>video_url (YouTube/Vimeo), duration, role</td></tr>
+            <tr><td><code>audio</code></td><td>Music, podcasts</td><td>embed_url (Spotify/SoundCloud), artist</td></tr>
+            <tr><td><code>case_study</code></td><td>Major projects</td><td>outcome, stats (JSON), timeline, client</td></tr></table>
+          </div>
+        </div>
+        <h3 style="font-family:var(--font-display);margin:24px 0 12px;color:var(--navy)">Post-Build Checklist</h3>
+        <ul class="checklist">
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>VITE_ANTHROPIC_API_KEY added to Lovable</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Supabase connected, candidate_id matches everywhere</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Navigation anchor links resolve correctly</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Digital twin chatbot responds accurately</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Gap Analyzer produces relevant analysis</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Contact form delivers email via Resend</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Gallery button opens modal overlay correctly</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>All 5 content type renderers display correctly</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Portfolio admin requires authentication</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Modal closes on Escape and click outside</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Candidate Supabase Auth account created</li>
+          <li><span class="check-box" onclick="toggleCheck(this)"></span>Site responsive across desktop, tablet, mobile</li>
+        </ul>
+      `
+    },
+    {
+      id: "skills",
+      nav: "Claude Skills Directory",
+      navSection: "REFERENCE",
+      step: "⚙",
+      title: "Claude Skills Directory",
+      subtitle: "All skills stored in /mnt/skills/user/ within the Claude project.",
+      content: `
+        <table class="sop-table">
+          <tr><th>Pipeline Step</th><th>Skill Name</th><th>Reference Files</th></tr>
+          <tr><td>Steps 1-2</td><td><code>digital-twin-interview-agent</code></td><td>gap-taxonomy.md, question-bank.md, cv-language-flags.md, output-templates.md</td></tr>
+          <tr><td>Step 3</td><td><code>cv-rewrite</code></td><td>rewrite-methodology.md, before-after-cases.md, ats-optimization.md, cv-architecture.md</td></tr>
+          <tr><td>Step 4</td><td><code>linkedin-rewrite</code></td><td>headline-bank.md, about-section-bank.md, linkedin-vs-cv.md, keyword-strategy.md, featured-section-playbook.md</td></tr>
+          <tr><td>Step 5</td><td>Digital Twin prompt</td><td>Built from CIR (no dedicated skill)</td></tr>
+          <tr><td>Step 6</td><td>Reference Outreach Package</td><td>email-templates.md, do-not-volunteer-guide.md, phone-question-bank.md</td></tr>
+          <tr><td>Step 7</td><td>Lovable Build Sequence</td><td>Compiled per candidate as 07_ MD file</td></tr>
+          <tr><td>Supplementary</td><td><code>win-probability-calculator</code></td><td>Self-contained (100-point job fit assessment)</td></tr>
+        </table>
+      `
+    },
+    {
+      id: "positioning",
+      nav: "Positioning Rules",
+      step: "✦",
+      title: "Positioning and Language Rules",
+      subtitle: "Non-negotiable. Governs all Ethos collateral.",
+      content: `
+        <div class="card card-navy" style="margin-bottom:24px;text-align:center;padding:32px">
+          <div style="font-family:var(--font-display);font-size:20px;font-style:italic;line-height:1.5">"Resume services generate documents.<br>Ethos excavates your identity and deploys it."</div>
+        </div>
+        <div class="card-grid cols-2">
+          <div class="card">
+            <div class="card-title">Language Bans</div>
+            <div class="card-text">
+              <ul style="padding-left:18px;margin-top:8px">
+                <li>No ATS/algorithm language (debunked stat)</li>
+                <li>No em dashes</li>
+                <li>No emojis</li>
+                <li>No "Hope you're well" openers</li>
+                <li>No buzzwords: passionate, leveraged, synergies, results-driven, strategic thinker</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Verified Market Data</div>
+            <div class="card-text">
+              <ul style="padding-left:18px;margin-top:8px">
+                <li>250+ applicants per role (Glassdoor)</li>
+                <li>3% interview rate (CareerSidekick)</li>
+                <li>6-8 sec recruiter review (eye-tracking)</li>
+                <li>182% increase in apps/hire since 2021</li>
+                <li>92% of ATS do NOT auto-reject (Enhancv 2025)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <div class="card-title">Competitive Position</div>
+          <div class="card-text">Ethos occupies the <strong>high tech + high depth</strong> quadrant. No competitor currently combines a structured discovery process (the depth) with AI-powered deployable assets (the technology). This is the defensible moat.</div>
+        </div>
+      `
+    },
+    {
+      id: "pipeline",
+      nav: "Active Pipeline",
+      step: "\u{1F4CB}",
+      title: "Active Pipeline",
+      subtitle: "Current candidate status across the Ethos program.",
+      content: `
+        <table class="sop-table">
+          <tr><th>Candidate</th><th>candidate_id</th><th>Status</th><th>Notes</th></tr>
+          <tr><td>Shannon Walker</td><td><code>shannon-walker</code></td><td><span class="status complete">Complete</span></td><td>Full pipeline + site. Template 01 reference.</td></tr>
+          <tr><td>Lola Walker</td><td><code>lola-walker</code></td><td><span class="status complete">Complete</span></td><td>First external deploy. Template 02 (dark).</td></tr>
+          <tr><td>Kelly Landes</td><td><code>kelly-landes</code></td><td><span class="status progress">5 of 6</span></td><td>Warm channel partner. Lovable build remaining.</td></tr>
+          <tr><td>Joe Walker</td><td><code>joe-walker</code></td><td><span class="status progress">3 of 6</span></td><td>Twin, site, and references remaining.</td></tr>
+          <tr><td>Alex Code</td><td><code>alex-code</code></td><td><span class="status progress">In Progress</span></td><td>Discovery sessions complete. CIR next.</td></tr>
+          <tr><td>Case IQ Cohort</td><td>(individual)</td><td><span class="status progress">In Progress</span></td><td>B2B pilot. Interviews being scheduled.</td></tr>
+        </table>
+      `
+    }
+  ]
+};
+
+// =====================================================
+// RENDER ENGINE
+// =====================================================
+function buildSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  let currentSection = '';
+  let html = '';
+  SOP.sections.forEach((s, i) => {
+    if (s.navSection && s.navSection !== currentSection) {
+      currentSection = s.navSection;
+      html += `<div class="nav-section">${currentSection}</div>`;
+    }
+    html += `<div class="nav-item${i===0?' active':''}" data-idx="${i}" onclick="goTo(${i})"><span class="nav-step">${s.step}</span><span>${s.nav}</span></div>`;
+  });
+  nav.innerHTML = html;
+}
+
+function buildSections() {
+  const main = document.getElementById('main');
+  let html = '';
+  SOP.sections.forEach((s, i) => {
+    html += `<div class="section${i===0?' active':''}" id="sec-${s.id}">`;
+    if (s.isHero) {
+      html += `<div class="hero-banner"><div class="hero-inner"><div class="hero-eyebrow">Standard Operating Procedure</div><div class="hero-title">${s.title}</div><div class="hero-divider"></div><div class="hero-sub">${s.subtitle}</div><div class="hero-meta">Version 2.1 | April 2026 | UpShift Collective</div></div></div>`;
+    }
+    html += `<div class="section-inner">`;
+    if (!s.isHero) {
+      html += `<div class="step-header"><div class="step-badge">${s.step}</div><div><div class="step-title">${s.title}</div><div class="step-subtitle">${s.subtitle}</div></div></div>`;
+      if (s.meta) {
+        html += `<div class="meta-row">${s.meta.map(m=>`<span class="meta-tag${m.l==='Skill'?' sage':''}">${m.l}: ${m.v}</span>`).join('')}</div>`;
+      }
+    }
+    html += s.content;
+    html += `</div></div>`;
+  });
+  main.innerHTML = html;
+}
+
+function goTo(idx) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item')[idx].classList.add('active');
+  document.querySelectorAll('.section')[idx].classList.add('active');
+  document.getElementById('topbarTitle').textContent = SOP.sections[idx].nav;
+  window.scrollTo(0,0);
+  if (window.innerWidth < 900) document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleCollapse(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+
+function expandAll() {
+  document.querySelectorAll('.collapse-trigger').forEach(t => { t.classList.add('open'); t.nextElementSibling.classList.add('open'); });
+}
+
+function collapseAll() {
+  document.querySelectorAll('.collapse-trigger').forEach(t => { t.classList.remove('open'); t.nextElementSibling.classList.remove('open'); });
+}
+
+function resetChecks() {
+  document.querySelectorAll('.check-box').forEach(c => c.classList.remove('checked'));
+}
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  sb.classList.toggle('open');
+}
+
+// INIT
+buildSidebar();
+buildSections();
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  const active = document.querySelector('.nav-item.active');
+  if (!active) return;
+  const idx = parseInt(active.dataset.idx);
+  if (e.key === 'ArrowDown' && idx < SOP.sections.length - 1) goTo(idx + 1);
+  if (e.key === 'ArrowUp' && idx > 0) goTo(idx - 1);
+});
+</script>
+</body>
+</html>
